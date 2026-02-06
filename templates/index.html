@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ store_name }} - Item Search</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #1f6feb;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 28px;
+    }
+    .subtle { color: var(--muted); margin-top: 0; }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+    }
+    button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .results {
+      margin-top: 18px;
+    }
+    .result {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .result:last-child { border-bottom: 0; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-left: 8px;
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+    .status.no {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .footer-link { margin-top: 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>{{ store_name }} - Item Search</h1>
+      <p class="subtle">Search any item to see availability by store.</p>
+
+      <form method="get" action="/">
+        <div class="search-row">
+          <input id="q" name="q" type="text" placeholder="e.g., milk, rice, apples" value="{{ query }}" />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      {% if query %}
+        <div class="results">
+          <h2>Results for "{{ query }}"</h2>
+          {% if items %}
+            {% for item in items %}
+              <div class="result">
+                <strong>{{ item["item_name"] }}</strong>
+                {% if item["available"] %}
+                  <span class="status">Available</span>
+                {% else %}
+                  <span class="status no">Not Available</span>
+                {% endif %}
+                <div class="meta">
+                  Store: {{ item["store_name"] }} · {{ time_ago(item["updated_at"]) }}
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="meta">No items found.</p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="footer-link">
+        <a href="/update">Staff Update Page</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
